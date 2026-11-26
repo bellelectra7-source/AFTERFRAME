@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic website information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AFTERFRAME | Beyond the Final Frame</title>
+
+    <meta name="description" content="Discover extraordinary movies and television series with AFTERFRAME. Beyond the final frame.">
+
+    <!-- Website typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Connect our CSS stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / NAVIGATION ================= -->
+
+    <header class="header">
+
+        <a href="#" class="logo">
+            AFTERFRAME<span>.</span>
+        </a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#discover" class="nav-link">Discover</a>
+            <a href="#movies" class="nav-link">Movies</a>
+            <a href="#series" class="nav-link">Series</a>
+            <a href="#library" class="nav-link">My Library</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <!-- Search button -->
+            <button class="icon-button" id="searchToggle" aria-label="Open search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
+            </button>
+
+            <!-- Language selector -->
+            <select id="languageSelect" class="language-select" aria-label="Choose language">
+                <option value="en">EN</option>
+                <option value="af">AF</option>
+                <option value="fr">FR</option>
+                <option value="es">ES</option>
+            </select>
+
+            <!-- Mobile navigation button -->
+            <button class="menu-button" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= SEARCH PANEL ================= -->
+
+    <section class="search-panel" id="searchPanel">
+
+        <div class="search-container">
+            <input
+                type="search"
+                id="movieSearch"
+                placeholder="Search movies, series, actors..."
+                autocomplete="off"
+            >
+
+            <button id="closeSearch" aria-label="Close search">&times;</button>
+        </div>
+
+        <p id="searchMessage" class="search-message">
+            Start typing to discover something extraordinary.
+        </p>
+
+    </section>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    A WORLD OF STORIES
+                </p>
+
+                <h1>
+                    Beyond the<br>
+                    final <span>frame.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover extraordinary stories, unforgettable
+                    characters and cinematic worlds worth exploring.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#discover" class="button button-primary">
+                        Explore now <span>→</span>
+                    </a>
+
+                    <a href="#movies" class="button button-outline">
+                        Discover films
+                    </a>
+
+                </div>
+
+                <div class="hero-caption">
+                    <span></span>
+                    YOUR NEXT STORY STARTS HERE
+                </div>
+
+            </div>
+
+            <div class="hero-number">01 / 04</div>
+
+        </section>
+
+
+        <!-- ================= DISCOVER SECTION ================= -->
+
+        <section class="content-section" id="discover">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">EXPLORE THE COLLECTION</p>
+                    <h2>Discover <span>stories.</span></h2>
+                </div>
+
+                <a href="#movies" class="text-link">
+                    Explore all <span>→</span>
+                </a>
+
+            </div>
+
+            <!-- Genre filter buttons -->
+            <div class="genre-filters">
+
+                <button class="genre-button active" data-filter="all">All</button>
+                <button class="genre-button" data-filter="action">Action</button>
+                <button class="genre-button" data-filter="romance">Romance</button>
+                <button class="genre-button" data-filter="horror">Horror</button>
+                <button class="genre-button" data-filter="drama">Drama</button>
+                <button class="genre-button" data-filter="thriller">Thriller</button>
+
+            </div>
+
+            <!-- Movie cards are generated using JavaScript -->
+            <div class="movie-grid" id="discoverGrid"></div>
+
+        </section>
+
+
+        <!-- ================= TRENDING MOVIES ================= -->
+
+        <section class="content-section" id="movies">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">THE COLLECTION</p>
+                    <h2>Trending <span>now.</span></h2>
+                </div>
+
+                <a href="#discover" class="text-link">
+                    View collection <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="movie-grid" id="trendingGrid"></div>
+
+        </section>
+
+
+        <!-- ================= CINEMATIC FEATURE ================= -->
+
+        <section class="editorial-section">
+
+            <div class="editorial-image"></div>
+
+            <div class="editorial-content">
+
+                <p class="eyebrow">THE ART OF STORYTELLING</p>
+
+                <h2>
+                    Some stories<br>
+                    stay with you<br>
+                    <span>forever.</span>
+                </h2>
+
+                <p>
+                    From unforgettable classics to the stories
+                    everyone is talking about, discover your next
+                    favourite cinematic experience.
+                </p>
+
+                <a href="#movies" class="button button-primary">
+                    Explore the collection →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SERIES ================= -->
+
+        <section class="content-section" id="series">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">MORE TO EXPERIENCE</p>
+                    <h2>Series worth <span>watching.</span></h2>
+                </div>
+
+            </div>
+
+            <div class="movie-grid" id="seriesGrid"></div>
+
+        </section>
+        
+        <!-- ================= RECENTLY WATCHED ================= -->
+
+<section class="content-section" id="recently">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+            <h2>Recently <span>explored.</span></h2>
+        </div>
+    </div>
+
+    <div class="movie-grid" id="recentlyWatchedGrid"></div>
+
+</section>
+
+
+<!-- ================= CONTINUE WATCHING ================= -->
+
+<section class="content-section" id="continue">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR NEXT SESSION</p>
+            <h2>Continue <span>watching.</span></h2>
+        </div>
+    </div>
+
+    <p class="empty-library">
+        Your viewing journey will appear here once video playback
+        is connected.
+    </p>
+
+</section>
+
+
+        <!-- ================= COMING SOON ================= -->
+
+        <section class="coming-soon-section">
+
+            <div>
+                <p class="eyebrow">THE NEXT CHAPTER</p>
+                <h2>Something exciting<br>is <span>coming.</span></h2>
+
+                <p>
+                    Stay up to date with upcoming cinema releases
+                    and the latest stories on the horizon.
+                </p>
+            </div>
+
+            <a href="#discover" class="button button-outline">
+                Discover more →
+            </a>
+
+        </section>
+
+
+        <!-- ================= MY LIBRARY ================= -->
+
+        <section class="content-section library-section" id="library">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                    <h2>My <span>library.</span></h2>
+                </div>
+
+            </div>
+
+            <div id="libraryGrid" class="movie-grid"></div>
+
+            <p class="empty-library" id="emptyLibrary">
+                Your library is waiting.
+                Save movies you love and find them here.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= MOVIE DETAILS MODAL ================= -->
+
+    <div class="modal" id="movieModal" aria-hidden="true">
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="modalClose" aria-label="Close details">
+                &times;
+            </button>
+
+            <div class="modal-image" id="modalImage"></div>
+
+            <div class="modal-information">
+
+                <p class="eyebrow">AFTERFRAME COLLECTION</p>
+
+                <h2 id="modalTitle">Movie title</h2>
+
+                <p class="modal-meta" id="modalMeta"></p>
+
+                <p id="modalDescription"></p>
+
+                <button class="button button-primary" id="modalWatchlist">
+                    + Add to my library
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <a href="#home" class="logo">
+            AFTERFRAME<span>.</span>
+        </a>
+
+        <p>Beyond the final frame.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#series">Series</a>
+            <a href="#library">My Library</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 AFTERFRAME. All rights reserved.
+        </p>
+
+        <p class="footer-disclaimer">
+            Movie information and artwork in this development demo
+            are illustrative. Streaming availability will be added
+            through authorised content providers.
+        </p>
+
+    </footer>
+
+
+    <!-- Connect our JavaScript file -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

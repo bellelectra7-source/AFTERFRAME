@@ -1,0 +1,1062 @@
+/* =====================================================
+   AFTERFRAME — MAIN STYLESHEET
+   Brand: Velvet Room
+   Purpose: Complete website appearance and layout
+===================================================== */
+
+
+/* ================= 1. GLOBAL SETTINGS ================= */
+
+:root {
+    --background: #160F13;
+    --background-light: #21151D;
+    --background-card: #291A22;
+
+    --burgundy: #572D3B;
+    --burgundy-light: #80505D;
+
+    --rose-gold: #C5A18E;
+    --cream: #F1E7E1;
+    --muted: #A99AA0;
+
+    --border: rgba(197, 161, 142, 0.18);
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
+}
+
+
+/* Remove default browser spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Smooth scrolling when clicking navigation links */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+body {
+    background: var(--background);
+    color: var(--cream);
+    font-family: var(--body-font);
+    overflow-x: hidden;
+}
+
+
+/* Reusable links */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Reusable buttons */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* ================= 2. HEADER ================= */
+
+.header {
+    width: 100%;
+    height: 85px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(22, 15, 19, 0.96);
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* Brand logo */
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--rose-gold);
+}
+
+
+/* Main navigation */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-link {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--rose-gold);
+}
+
+
+/* Header controls */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.icon-button {
+    background: none;
+    border: none;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+}
+
+.icon-button svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+
+.language-select {
+    background: transparent;
+    color: var(--cream);
+    border: none;
+    outline: none;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.language-select option {
+    background: var(--background);
+}
+
+
+/* Mobile menu button */
+
+.menu-button {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+}
+
+.menu-button span {
+    width: 22px;
+    height: 2px;
+    background: var(--cream);
+    display: block;
+}
+
+
+/* ================= 3. SEARCH PANEL ================= */
+
+.search-panel {
+    display: none;
+    padding: 25px 7%;
+    background: var(--background-light);
+    border-bottom: 1px solid var(--border);
+}
+
+.search-panel.show {
+    display: block;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--rose-gold);
+    gap: 15px;
+}
+
+.search-container input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-size: 17px;
+    padding: 12px 0;
+}
+
+.search-container input::placeholder {
+    color: var(--muted);
+}
+
+.search-container button {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 28px;
+}
+
+.search-message {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* ================= 4. HERO SECTION ================= */
+
+.hero {
+    min-height: 620px;
+    height: 75vh;
+    max-height: 800px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 10%;
+
+    background-image:
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2200&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+/* Dark gradient over hero image */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(22, 15, 19, 0.98) 0%,
+            rgba(22, 15, 19, 0.85) 40%,
+            rgba(22, 15, 19, 0.15) 100%
+        );
+
+    z-index: 1;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+
+.eyebrow {
+    color: var(--rose-gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+
+.eyebrow-line {
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--rose-gold);
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+
+.hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(55px, 7vw, 88px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+}
+
+
+.hero h1 span,
+.section-heading h2 span,
+.editorial-content h2 span,
+.coming-soon-section h2 span {
+    color: var(--rose-gold);
+    font-style: italic;
+}
+
+
+.hero-description {
+    color: #D2C5C6;
+    max-width: 430px;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+
+/* Hero buttons */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 25px;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+
+    transition: all 0.3s ease;
+}
+
+
+.button-primary {
+    background: var(--rose-gold);
+    color: var(--background);
+}
+
+.button-primary:hover {
+    background: var(--cream);
+    transform: translateY(-3px);
+}
+
+
+.button-outline {
+    border-color: rgba(241, 231, 225, 0.55);
+    color: var(--cream);
+    background: rgba(22, 15, 19, 0.2);
+}
+
+.button-outline:hover {
+    border-color: var(--rose-gold);
+    color: var(--rose-gold);
+}
+
+
+.hero-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 70px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+
+.hero-caption span {
+    width: 25px;
+    height: 1px;
+    background: var(--rose-gold);
+}
+
+
+.hero-number {
+    position: absolute;
+    right: 7%;
+    bottom: 35px;
+    z-index: 2;
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* ================= 5. CONTENT SECTIONS ================= */
+
+.content-section {
+    padding: 90px 7%;
+}
+
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+
+.section-heading h2,
+.editorial-content h2,
+.coming-soon-section h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 400;
+}
+
+
+.text-link {
+    font-size: 11px;
+    color: var(--rose-gold);
+    white-space: nowrap;
+}
+
+.text-link span {
+    margin-left: 8px;
+}
+
+
+/* ================= 6. GENRE FILTERS ================= */
+
+.genre-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+
+.genre-button {
+    padding: 10px 19px;
+
+    background: transparent;
+    border: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+
+    transition: all 0.3s ease;
+}
+
+
+.genre-button:hover,
+.genre-button.active {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--cream);
+}
+
+
+/* ================= 7. MOVIE GRID ================= */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px 18px;
+}
+
+
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    position: relative;
+}
+
+
+.movie-poster {
+    aspect-ratio: 2 / 3;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border-radius: 3px;
+}
+
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+
+.movie-card:hover .movie-poster img {
+    transform: scale(1.07);
+}
+
+
+.poster-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(22, 15, 19, 0.55);
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+
+.movie-card:hover .poster-overlay {
+    opacity: 1;
+}
+
+
+.poster-play {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--cream);
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--cream);
+    font-size: 19px;
+}
+
+
+.movie-info {
+    padding-top: 13px;
+}
+
+
+.movie-info h3 {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: var(--cream);
+}
+
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+.movie-rating {
+    color: var(--rose-gold);
+}
+
+
+.watchlist-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(22, 15, 19, 0.8);
+    color: white;
+
+    z-index: 3;
+    font-size: 17px;
+}
+
+.watchlist-button.saved {
+    color: var(--rose-gold);
+}
+
+
+/* ================= 8. EDITORIAL SECTION ================= */
+
+.editorial-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 480px;
+
+    background: var(--background-light);
+}
+
+
+.editorial-image {
+    background-image:
+        linear-gradient(rgba(22, 15, 19, 0.1), rgba(22, 15, 19, 0.2)),
+        url("https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+.editorial-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 65px 12%;
+}
+
+
+.editorial-content h2 {
+    margin-bottom: 25px;
+    line-height: 1.25;
+}
+
+
+.editorial-content > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 13px;
+    max-width: 400px;
+    margin-bottom: 30px;
+}
+
+
+/* ================= 9. COMING SOON ================= */
+
+.coming-soon-section {
+    margin: 30px 7%;
+    padding: 65px 8%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(50, 25, 37, 0.98),
+            rgba(50, 25, 37, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1500&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+.coming-soon-section h2 {
+    margin-bottom: 20px;
+}
+
+
+.coming-soon-section p:not(.eyebrow) {
+    max-width: 450px;
+    color: #D2C5C6;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+
+/* ================= 10. LIBRARY ================= */
+
+.library-section {
+    min-height: 350px;
+}
+
+
+.empty-library {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 30px 0;
+}
+
+
+/* ================= 11. MOVIE DETAILS MODAL ================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 2000;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    padding: 30px;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+.modal.show {
+    display: flex;
+}
+
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: var(--background-light);
+    border: 1px solid var(--border);
+}
+
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    z-index: 5;
+
+    border: none;
+    background: rgba(22, 15, 19, 0.8);
+
+    color: white;
+    font-size: 30px;
+}
+
+
+.modal-image {
+    height: 260px;
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+.modal-information {
+    padding: 35px;
+}
+
+
+.modal-information h2 {
+    font-family: var(--heading-font);
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+
+.modal-information > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+    margin: 18px 0 25px;
+}
+
+
+.modal-meta {
+    color: var(--rose-gold);
+    font-size: 11px;
+}
+
+
+/* ================= 12. FOOTER ================= */
+
+.footer {
+    padding: 60px 7% 30px;
+
+    background: #100A0E;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.footer > p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin: 30px 0;
+}
+
+
+.footer-links a {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+.footer-links a:hover {
+    color: var(--rose-gold);
+}
+
+
+.copyright {
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+
+.footer-disclaimer {
+    max-width: 650px;
+    margin: 20px auto 0 !important;
+    line-height: 1.7;
+}
+
+
+/* ================= 13. RESPONSIVE DESIGN ================= */
+
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1050px) {
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Smaller tablets */
+
+@media (max-width: 800px) {
+
+    .header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+        top: 75px;
+        left: 0;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0;
+
+        padding: 15px 7% 25px;
+
+        background: var(--background-light);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 550px;
+        height: 70vh;
+        padding: 0 7%;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .editorial-section {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-image {
+        min-height: 300px;
+    }
+
+}
+
+
+/* Mobile phones */
+
+@media (max-width: 550px) {
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 560px;
+        height: 75vh;
+
+        background-position: 60% center;
+
+        padding: 0 7%;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(22, 15, 19, 0.95),
+                rgba(22, 15, 19, 0.6)
+            );
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-caption {
+        margin-top: 45px;
+    }
+
+    .content-section {
+        padding: 65px 5%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 12px;
+    }
+
+    .movie-info h3 {
+        font-size: 12px;
+    }
+
+    .genre-filters {
+        gap: 7px;
+    }
+
+    .genre-button {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .editorial-content {
+        padding: 55px 7%;
+    }
+
+    .coming-soon-section {
+        margin: 20px 5%;
+        padding: 45px 7%;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-image {
+        height: 190px;
+    }
+
+    .modal-information {
+        padding: 25px;
+    }
+
+    .modal-information h2 {
+        font-size: 27px;
+    }
+
+    .footer {
+        padding: 50px 5% 25px;
+    }
+
+}
+
+
+/* ================= 14. ACCESSIBILITY ================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--rose-gold);
+    outline-offset: 4px;
+}
+
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
